@@ -16,12 +16,14 @@ SAFEDEP_API_KEY=your-actual-api-key
 npm config set "@buf:registry" "https://buf.build/gen/npm/v1/"
 ```
 
-**Step 2:** Install the SafeDep API packages:
+**Step 2:** Install the SafeDep API packages and dependencies:
 ```bash
-npm install @buf/safedep_api.connectrpc_es @buf/safedep_api.bufbuild_es --legacy-peer-deps
+npm install @buf/safedep_api.connectrpc_es @bufbuild/protobuf@^1.10.0 @connectrpc/connect@^1.7.0 @connectrpc/connect-node@^1.7.0 --legacy-peer-deps
 ```
 
-**Note:** The `--legacy-peer-deps` flag is required due to a version conflict between ConnectRPC and the SafeDep packages. These packages are published on Buf's registry, not regular npm, so the registry configuration is required first.
+**Note:** 
+- The `--legacy-peer-deps` flag is required due to version conflicts
+- The `@buf/safedep_api.connectrpc_es` package includes its own nested `@buf/safedep_api.bufbuild_es` dependency, so you don't need to install `bufbuild_es` separately
 
 ## 3. Run the Application
 

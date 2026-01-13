@@ -23,30 +23,28 @@ git clone <repository-url>
 cd frontend-assessment
 ```
 
-### 2. Install dependencies
+### 2. Configure Buf Registry (Required First!)
 
-```bash
-npm install
-```
+**Important:** The SafeDep API TypeScript client packages are published on Buf Schema Registry, not regular npm. You must configure this BEFORE installing dependencies.
 
-**Important:** The SafeDep API TypeScript client packages need to be installed from Buf Schema Registry.
-
-**Step 1:** Configure npm to use Buf Registry (one-time setup):
+Configure npm to use Buf Registry (one-time setup):
 ```bash
 npm config set "@buf:registry" "https://buf.build/gen/npm/v1/"
 ```
 
-**Step 2:** Install the SafeDep API packages and dependencies:
+### 3. Install dependencies
+
+Install all dependencies including SafeDep API packages:
 ```bash
 npm install @buf/safedep_api.connectrpc_es @bufbuild/protobuf@^1.10.0 @connectrpc/connect@^1.7.0 @connectrpc/connect-node@^1.7.0 --legacy-peer-deps
 ```
 
 **Note:** 
-- The `--legacy-peer-deps` flag is required due to version conflicts
-- These packages are published on Buf's registry, not regular npm, so the registry configuration is required first
+- The `--legacy-peer-deps` flag is required due to version conflicts between ConnectRPC and SafeDep packages
 - The `@buf/safedep_api.connectrpc_es` package includes its own nested `@buf/safedep_api.bufbuild_es` dependency, so you don't need to install `bufbuild_es` separately
+- If you encounter issues, make sure the Buf Registry is configured first (Step 2)
 
-### 3. Set up environment variables
+### 4. Set up environment variables
 
 Create a `.env.local` file in the root directory:
 
@@ -69,7 +67,7 @@ npm install -g @safedep/vet
 vet cloud quickstart
 ```
 
-### 4. Run the development server
+### 5. Run the development server
 
 ```bash
 npm run dev
@@ -77,7 +75,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 5. View package insights
+### 6. View package insights
 
 Navigate to a package URL:
 
